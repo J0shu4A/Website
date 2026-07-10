@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Café Sonnenschein – Ihr gemütliches Café in Berlin. Entdecken Sie unsere liebevoll zubereiteten Speisen und Getränke in warmem, stilvollem Ambiente.">
+  <title>Café Sonnenschein | Berlin</title>
+  <style>
+    :root {
+      --beige: #f6eee3;
+      --braun: #8b5c2f;
+      --braun-hell: #d2ba99;
+      --akzent: #ffecb3;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--beige);
+      color: var(--braun);
+      font-family: 'Segoe UI', Verdana, sans-serif;
+      min-height: 100%;
+    }
+    header {
+      background: linear-gradient(90deg, var(--braun-hell) 0%, var(--beige) 100%);
+      padding: 2rem 0 1.2rem 0;
+      text-align: center;
+      box-shadow: 0 2px 10px 0 #e3dac9bb;
+    }
+    header h1 {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      font-size: 2.6rem;
+      letter-spacing: 1.5px;
+      color: var(--braun);
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.2rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--braun);
+      font-weight: 600;
+      padding: 0.4em 1em;
+      border-radius: 25px;
+      transition: background 0.2s;
+    }
+    nav a:hover, nav a.active {
+      background: var(--akzent);
+    }
+    main {
+      max-width: 900px;
+      margin: 2em auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px 0 #c7b29933;
+      padding: 2.2em;
+      min-height: 350px;
+    }
+    section {
+      margin-bottom: 2.5em;
+    }
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.8em;
+      color: var(--braun);
+      font-family: 'Georgia', serif;
+    }
+    .speisekarte table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1em;
+    }
+    .speisekarte th, .speisekarte td {
+      border-bottom: 1px solid var(--braun-hell);
+      padding: 0.8em 0.4em;
+      text-align: left;
+      font-size: 1.05em;
+    }
+    .speisekarte th {
+      background: var(--akzent);
+    }
+    .info-box {
+      background: var(--beige);
+      border-left: 6px solid var(--braun);
+      padding: 1.2em 1.3em;
+      border-radius: 6px;
+      margin-bottom: 1.2em;
+    }
+    .oeffnungszeiten {
+      margin-top: 1em;
+      background: var(--akzent);
+      border-radius: 6px;
+      padding: 1em 1.2em;
+      display: inline-block;
+      color: var(--braun);
+      font-weight: 500;
+      font-size: 1.12em;
+      box-shadow: 0 2px 6px 0 #d2ba9977;
+      margin-bottom: 0.8em;
+    }
+    address {
+      font-style: normal;
+      line-height: 1.7;
+      margin-bottom: 0.7em;
+    }
+    .kontakt-list li {
+      list-style: none;
+      margin-bottom: 0.3em;
+    }
+    footer {
+      background: var(--braun-hell);
+      color: var(--braun);
+      padding: 1.2em 0 1em 0;
+      text-align: center;
+      font-size: 1em;
+      letter-spacing: 1px;
+    }
+    /* Responsive */
+    @media (max-width: 700px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      main {
+        padding: 1.2em 0.7em;
+      }
+      nav {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <script>
+    // Navigation: Aktiver Tab markieren und Abschnitte anzeigen/ausblenden
+    document.addEventListener('DOMContentLoaded', function(){
+      const navLinks = document.querySelectorAll('nav a');
+      const sections = document.querySelectorAll('main section');
+      function showSection(id) {
+        sections.forEach(section => {
+          section.style.display = section.id === id ? 'block' : 'none';
+        });
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+        history.replaceState(null, '', '#' + id);
+      }
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e){
+          e.preventDefault();
+          const id = this.getAttribute('href').slice(1);
+          showSection(id);
+        });
+      });
+      // Initial anzeigen entsprechend URL-Hash
+      const hash = window.location.hash.replace('#','') || 'startseite';
+      showSection(hash);
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Café Sonnenschein</h1>
+    <nav>
+      <a href="#startseite" class="active">Startseite</a>
+      <a href="#ueberuns">Über uns</a>
+      <a href="#speisekarte">Speisekarte</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="startseite">
+      <div class="info-box">
+        <strong>Herzlich willkommen im Café Sonnenschein!</strong>
+        <p>Entspannung, Genuss und ein Lächeln – dafür stehen wir. Lassen Sie sich in unserem gemütlichen Café in Berlin mit aromatischem Kaffee, frischen Kuchen und herzhaften Snacks verwöhnen.</p>
+      </div>
+      <div class="oeffnungszeiten">
+        <span>Öffnungszeiten:<br>
+          Mo-Fr: 08:00 – 18:00 Uhr<br>
+          Sa-So: 09:00 – 16:00 Uhr
+        </span>
+      </div>
+    </section>
+
+    <section id="ueberuns" style="display:none;">
+      <h2>Über uns</h2>
+      <p>
+        Das Café Sonnenschein ist ein liebevoll geführtes, kleines Café im Herzen von Berlin. Unser Team begrüßt Sie mit Leidenschaft für guten Kaffee, hausgemachte Kuchen und ein herzliches Miteinander.
+      </p>
+      <p>
+        Das Ambiente ist geprägt von warmen Farben, viel Holz und freundlichem Service – ideal zum Zurücklehnen, Plaudern oder Arbeiten.
+      </p>
+    </section>
+
+    <section id="speisekarte" class="speisekarte" style="display:none;">
+      <h2>Speisekarte</h2>
+      <table>
+        <tr>
+          <th>Kaffeespezialitäten</th>
+          <th>Preis</th>
+        </tr>
+        <tr>
+          <td>Espresso</td>
+          <td>2,00 €</td>
+        </tr>
+        <tr>
+          <td>Cappuccino</td>
+          <td>2,60 €</td>
+        </tr>
+        <tr>
+          <td>Latte Macchiato</td>
+          <td>2,90 €</td>
+        </tr>
+        <tr>
+          <td>Filterkaffee</td>
+          <td>2,20 €</td>
+        </tr>
+      </table>
+      <table>
+        <tr>
+          <th>Kuchen & Snacks</th>
+          <th>Preis</th>
+        </tr>
+        <tr>
+          <td>Hausgemachter Apfelkuchen</td>
+          <td>3,20 €</td>
+        </tr>
+        <tr>
+          <td>Karottenkuchen</td>
+          <td>3,20 €</td>
+        </tr>
+        <tr>
+          <td>Buttercroissant</td>
+          <td>1,80 €</td>
+        </tr>
+        <tr>
+          <td>Veganes Sandwich</td>
+          <td>4,60 €</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="kontakt" style="display:none;">
+      <h2>Kontakt</h2>
+      <address>
+        Café Sonnenschein<br>
+        Musterstraße 1<br>
+        12345 Berlin
+      </address>
+      <ul class="kontakt-list">
+        <li><strong>E-Mail:</strong> <a href="mailto:hallo@cafe-sonnenschein.de">hallo@cafe-sonnenschein.de</a></li>
+        <li><strong>Telefon:</strong> <a href="tel:030123456">030 123456</a></li>
+      </ul>
+      <div class="oeffnungszeiten">
+        <span>
+          Öffnungszeiten:<br>
+          Mo-Fr: 08:00 – 18:00 Uhr<br>
+          Sa-So: 09:00 – 16:00 Uhr
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2024 Café Sonnenschein · Musterstraße 1, 12345 Berlin · hallo@cafe-sonnenschein.de
+  </footer>
+</body>
+</html>
